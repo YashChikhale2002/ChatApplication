@@ -43,8 +43,9 @@ class GroqChatSummarizer:
                     self.client = Groq()
                     self.client.api_key = api_key
             
-            self.model = "llama3-8b-8192"  # You can use other models like "mixtral-8x7b-32768"
-            print("Groq client initialized successfully")
+            # Updated to use a currently supported model
+            self.model = "llama-3.1-8b-instant"  # Alternative: "mixtral-8x7b-32768" or "llama-3.1-70b-versatile"
+            print("Groq client initialized successfully with model:", self.model)
             
             # Simple test to verify the client works
             try:
@@ -121,9 +122,9 @@ class GroqChatSummarizer:
             # Prepare messages text
             messages_text = self.prepare_messages_for_summary(messages, chat_type, chat_name)
             
-            # Limit message length to prevent API limits
-            if len(messages_text) > 8000:  # Conservative limit
-                messages_text = messages_text[:8000] + "\n...[Message truncated due to length]"
+            # Limit message length to prevent API limits (more conservative for newer models)
+            if len(messages_text) > 6000:  # Reduced from 8000 for better compatibility
+                messages_text = messages_text[:6000] + "\n...[Message truncated due to length]"
             
             # Define summary length prompts
             length_prompts = {
@@ -157,7 +158,7 @@ class GroqChatSummarizer:
                     ],
                     model=self.model,
                     temperature=0.3,  # Lower temperature for more consistent summaries
-                    max_tokens=1000,  # Adjust based on your needs
+                    max_tokens=800,  # Reduced from 1000 for better compatibility
                 )
                 
                 return chat_completion.choices[0].message.content.strip()
@@ -193,8 +194,8 @@ class GroqChatSummarizer:
             messages_text = self.prepare_messages_for_summary(messages, chat_type, chat_name)
             
             # Limit message length to prevent API limits
-            if len(messages_text) > 8000:
-                messages_text = messages_text[:8000] + "\n...[Message truncated due to length]"
+            if len(messages_text) > 6000:
+                messages_text = messages_text[:6000] + "\n...[Message truncated due to length]"
             
             focus_instruction = ""
             if focus_areas:
@@ -221,7 +222,7 @@ class GroqChatSummarizer:
                     ],
                     model=self.model,
                     temperature=0.3,
-                    max_tokens=1200,
+                    max_tokens=1000,
                 )
                 
                 return chat_completion.choices[0].message.content.strip()
