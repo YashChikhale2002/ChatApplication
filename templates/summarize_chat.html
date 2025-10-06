@@ -109,9 +109,9 @@
                             </label>
                             <select class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 bg-white" 
                                     id="summary_length" name="summary_length">
-                                <option value="short">📝 Short (2-3 sentences)</option>
-                                <option value="medium" selected>📄 Medium (1-2 paragraphs)</option>
-                                <option value="detailed">📋 Detailed (Multiple paragraphs)</option>
+                                <option value="short">Short (2-3 sentences)</option>
+                                <option value="medium" selected>Medium (1-2 paragraphs)</option>
+                                <option value="detailed">Detailed (Multiple paragraphs)</option>
                             </select>
                         </div>
 
@@ -145,27 +145,27 @@
                         <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
                             <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200">
                                 <input type="checkbox" name="focus_areas" value="decisions" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                                <span class="ml-3 text-sm font-medium text-gray-700">📋 Decisions Made</span>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Decisions Made</span>
                             </label>
                             <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200">
                                 <input type="checkbox" name="focus_areas" value="action_items" class="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
-                                <span class="ml-3 text-sm font-medium text-gray-700">✅ Action Items</span>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Action Items</span>
                             </label>
                             <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200">
                                 <input type="checkbox" name="focus_areas" value="problems" class="w-4 h-4 text-yellow-600 border-gray-300 rounded focus:ring-yellow-500">
-                                <span class="ml-3 text-sm font-medium text-gray-700">⚠️ Problems Discussed</span>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Problems Discussed</span>
                             </label>
                             <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200">
                                 <input type="checkbox" name="focus_areas" value="announcements" class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500">
-                                <span class="ml-3 text-sm font-medium text-gray-700">📢 Announcements</span>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Announcements</span>
                             </label>
                             <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200">
                                 <input type="checkbox" name="focus_areas" value="plans" class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                                <span class="ml-3 text-sm font-medium text-gray-700">🎯 Future Plans</span>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Future Plans</span>
                             </label>
                             <label class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200">
                                 <input type="checkbox" name="focus_areas" value="issues" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
-                                <span class="ml-3 text-sm font-medium text-gray-700">❗ Issues & Concerns</span>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Issues & Concerns</span>
                             </label>
                         </div>
                     </div>
@@ -206,7 +206,7 @@
                     </h2>
                 </div>
                 <div class="p-6">
-                    <div id="newSummaryContent" class="prose prose-lg max-w-none mb-4 text-gray-700 leading-relaxed"></div>
+                    <div id="newSummaryContent" class="prose prose-lg max-w-none mb-4 text-gray-700 leading-relaxed whitespace-pre-wrap"></div>
                     <div class="border-t border-gray-200 pt-4">
                         <div id="newSummaryMeta" class="flex items-center text-sm text-gray-600"></div>
                     </div>
@@ -254,8 +254,8 @@
                                 </div>
                             </div>
                             <div class="p-6">
-                                <div class="prose prose-gray max-w-none mb-4">
-                                    {{ summary.summary_text|safe|nl2br }}
+                                <div class="text-gray-700 leading-relaxed whitespace-pre-wrap mb-4" style="font-size: 1rem; line-height: 1.75;">
+                                    {{ summary.summary_text|safe }}
                                 </div>
                                 <div class="border-t border-gray-200 pt-4 flex items-center text-sm text-gray-600">
                                     <i class="fas fa-calendar-alt mr-2 text-gray-400"></i>
@@ -346,8 +346,8 @@ document.getElementById('summaryForm').addEventListener('submit', function(e) {
         generateBtn.classList.remove('opacity-75', 'cursor-not-allowed');
         
         if (data.success) {
-            // Show the new summary with formatting
-            document.getElementById('newSummaryContent').innerHTML = data.summary_text.replace(/\n/g, '<br>');
+            // Show the new summary with proper formatting
+            document.getElementById('newSummaryContent').textContent = data.summary_text;
             document.getElementById('newSummaryMeta').innerHTML = 
                 `<i class="fas fa-info-circle mr-2 text-blue-500"></i><strong>Messages:</strong> ${data.message_count} | <strong>Date Range:</strong> ${data.date_range}`;
             
@@ -436,46 +436,12 @@ style.textContent = `
         animation: fadeIn 0.6s ease-out forwards;
     }
     
-    /* Enhanced prose styling for summaries */
-    .prose {
-        line-height: 1.75;
-    }
-    
-    .prose p {
-        margin-bottom: 1rem;
-    }
-    
-    .prose strong {
-        font-weight: 600;
-        color: #374151;
-    }
-    
-    .prose ul, .prose ol {
-        margin-left: 1.5rem;
-        margin-bottom: 1rem;
-    }
-    
-    .prose li {
-        margin-bottom: 0.5rem;
-    }
-    
     /* Proper text formatting for summaries */
-    .whitespace-pre-line {
-        white-space: pre-line;
+    .whitespace-pre-wrap {
+        white-space: pre-wrap;
         word-wrap: break-word;
+        overflow-wrap: break-word;
         max-width: 100%;
-    }
-    
-    /* Clean summary text formatting */
-    .prose.prose-gray {
-        color: #374151;
-        font-size: 1rem;
-        line-height: 1.75;
-    }
-    
-    .prose.prose-lg {
-        font-size: 1.125rem;
-        line-height: 1.75;
     }
     
     /* Custom scrollbar */
@@ -497,8 +463,8 @@ style.textContent = `
         background: linear-gradient(180deg, #2563eb, #4f46e5);
     }
     
-    /* Smooth transitions for all interactive elements */
-    * {
+    /* Smooth transitions for interactive elements */
+    button, a, input, select {
         transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 `;
